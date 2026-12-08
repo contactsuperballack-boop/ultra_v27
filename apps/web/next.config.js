@@ -1,3 +1,4 @@
+console.log('HOME_SERVICES FLAG AT BUILD:', process.env.NEXT_PUBLIC_HOME_SERVICES_ENABLED);
 /** @type {import('next').NextConfig} */
 // Import aliases: "@/..." is resolved by Next.js itself from the "paths" entry in
 // apps/web/tsconfig.json. There is deliberately no `webpack` function in this file.
