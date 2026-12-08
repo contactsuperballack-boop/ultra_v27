@@ -15,12 +15,9 @@ const env = [
 const config = {
   ["$" + "schema"]: "https://turbo.build/schema.json",
   globalEnv: env,
+  globalPassThroughEnv: ["NEXT_PUBLIC_HOME_SERVICES_ENABLED"],
   tasks: {
-    build: {
-      dependsOn: ["^build"],
-      outputs: [".next/**", "dist/**", "!.next/cache/**"],
-      env: env
-    },
+    build: { dependsOn: ["^build"], outputs: [".next/**", "dist/**", "!.next/cache/**"], env: env },
     dev: { cache: false, persistent: true },
     lint: { dependsOn: ["^lint"] },
     typecheck: { dependsOn: ["^typecheck"] },
