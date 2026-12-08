@@ -26,6 +26,9 @@
     "HEALTHCHECK_SECRET",
     "ULTRA_SKIP_BUILD_TYPECHECK"
   ],
+  "globalPassThroughEnv": [
+    "NEXT_PUBLIC_HOME_SERVICES_ENABLED"
+  ],
   "tasks": {
     "build": {
       "dependsOn": [
