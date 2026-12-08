@@ -1,7 +1,5 @@
 import { HOME_SERVICES_ENABLED } from "@/lib/featureFlags";
 
-console.log("HOME_SERVICES_ENABLED at layout:", HOME_SERVICES_ENABLED);
-
 /**
  * Server-side Home Services pilot gate. The feature is included in MVP scope,
  * but routes remain unavailable unless the approved pilot environment
