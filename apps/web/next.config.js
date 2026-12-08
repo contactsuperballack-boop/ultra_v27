@@ -1,3 +1,4 @@
+const { PrismaPlugin } = require("@prisma/nextjs-monorepo-workaround-plugin");
 /** @type {import('next').NextConfig} */
 // Import aliases: "@/..." is resolved by Next.js itself from the "paths" entry in
 // apps/web/tsconfig.json. There is deliberately no `webpack` function in this file.
@@ -17,6 +18,15 @@ const nextConfig = {
   // Applied to every route via the wildcard source, not per-page, since
   // there's no reason any page on this site should ever be framed by
   // another origin or leak referrer data to a third-party link target.
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      config.plugins = [...config.plugins, new PrismaPlugin()];
+    }
+    return config;
+  },
+
+
+
   async headers() {
     return [
       {

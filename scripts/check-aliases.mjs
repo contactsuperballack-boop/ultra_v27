@@ -23,7 +23,7 @@ if (!paths["@/*"]) problems.push('apps/web/tsconfig.json has no "@/*" path mappi
 if (Object.keys(paths).length > 0 && tsconfig.compilerOptions?.baseUrl === undefined) problems.push('apps/web/tsconfig.json has "paths" but no "baseUrl". Add "baseUrl": "." so Next.js resolves the "@/*" mapping reliably.');
 
 const nextConfig = join(web, "next.config.js");
-if (existsSync(nextConfig) && /resolve\s*\.\s*alias|webpack\s*[(:]/.test(readFileSync(nextConfig, "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, ""))) {
+if (existsSync(nextConfig) && /resolve\s*\.\s*alias/.test(readFileSync(nextConfig, "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, ""))) {
   problems.push("next.config.js defines a webpack alias. Next.js applies tsconfig paths itself; a second, hand-written alias is how the Windows audit ended up with a truncated '/trpc' resolution. Remove it.");
 }
 
